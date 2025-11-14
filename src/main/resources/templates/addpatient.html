@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="template.html">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Patients</title>
+
+</head>
+<body>
+
+<section layout:fragment="content">
+
+    <div class="container mt-5">
+        <div class="card card-shadow ">
+            <div class="card-header">
+                <h3 class="card-title text-center">Add  Patients</h3>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/admin/savepatient}" th:object="${patient}" method="post">
+                    <!--                    <p th:if="${#fields.hasErrors('pname')}" th:errors="*{pname}" class="text-danger"></p> -->
+
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" th:field="*{name}" class="form-control" placeholder="Enter your Name..." />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" th:field="*{email}" class="form-control" placeholder="Enter your email..." />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" th:field="*{phone}" class="form-control"  placeholder="Enter your phone number..." />
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" th:field="*{sick}" class="form-check-input" id="sick"/>
+                        <label for="sick" class="form-check-label">Sick</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Birthdate</label>
+                        <input type="date" th:field="*{birthdate}" class="form-control"/>
+                    </div>
+
+                    <button type="submit" class="btn btn-success mt-3">Save</button>
+                    <button type="reset" class="btn btn-danger mt-3">Reset</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

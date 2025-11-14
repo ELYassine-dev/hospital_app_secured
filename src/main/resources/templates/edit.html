@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="template.html">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Patients</title>
+</head>
+<body>
+
+<section layout:fragment="content">
+
+<div class="container mt-5">
+    <div class="card card-shadow ">
+        <div class="card-header text-center">
+            <h3 class="card-title">Edit Patients</h3>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/admin/savepatient}" th:object="${patient}" method="post">
+                <!-- Hidden ID for Hibernate to know this is an existing entity -->
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" th:field="*{name}" class="form-control"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" th:field="*{email}" class="form-control"/>
+                </div>
+                <div class="form-group">
+                <label>Phone</label>
+                <input type="text" th:field="*{phone}" class="form-control"/>
+            </div>
+
+                <div class="form-check">
+                    <input type="checkbox" th:field="*{sick}" class="form-check-input" id="sick"/>
+                    <label for="sick" class="form-check-label">Sick</label>
+                </div>
+
+                <div class="form-group">
+                    <label>Birthdate</label>
+                    <input type="date" th:field="*{birthdate}" class="form-control"/>
+                </div>
+
+                <button type="submit" class="btn btn-success mt-3">Update</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</section>
+</body>
+</html>

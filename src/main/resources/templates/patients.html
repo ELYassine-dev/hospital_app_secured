@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="template.html">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients</title>
+
+
+
+</head>
+<body>
+
+<section layout:fragment="content">
+
+<div class="container-fluid mt-3">
+    <div class="card">
+        <div class="card-header">
+            <h4 class="card-title text-center">List Of Patients</h4>
+        </div >
+        <form th:action="@{/user/index}" method="get" class="mt-3 d-flex">
+            <label for="search"></label>
+            <input type="search" name="search" id="search" placeholder="Search Patients" th:value="${search}"    class="ms-4 " >
+            <button type="submit" class="btn btn-primary ms-1"><i class="bi bi-search"></i> </button>
+        </form>
+        <div class="card-body">
+            <div class="table-responsive">
+                <div class="d-flex">
+                <ul class="nav nav-pills ms-auto ">
+                <li class="nav-item">
+                    <a class="btn btn-success" th:href="@{/admin/formulaire}" th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+                    ><i class="bi bi-person-add"></i>
+                    </a></li>
+                </ul> </div>
+                <table class="table ">
+                    <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Birth Date</th>
+                        <th>Phone</th>
+                        <th>Sick</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="patient: ${patients}">
+                        <td th:text="${patient.getId()}"></td>
+                        <td th:text="${patient.getName()}"></td>
+                        <td th:text="${patient.getEmail()}"></td>
+                        <td th:text="${patient.getBirthdate()}"></td>
+                        <td th:text="${patient.getPhone()}"></td>
+                        <td th:text="${patient.isSick()}"></td>
+                       <td>
+                           <a onclick="return confirm('are you sure?')"
+                              th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+                                   th:href="@{/admin/deletepatient(id=${patient.id},page=${currentpage},search=${search})}" class="btn btn-danger"><i class="bi bi-trash"></i> </a>
+
+                       </td>
+                     <td>
+
+                         <a
+                                 th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+                                 th:href="@{/admin/editpatient(id=${patient.id},page=${currentpage},search=${search})}" class="btn btn-info"><i class="bi bi-pencil-square"></i> </a></td>
+                    </tr>
+                    </tbody>
+                </table>
+
+<!--<ul class="nav nav-pills">-->
+<!--    <li th:each="p,status:${pages}">-->
+<!--    <a th:text="${status.index}"-->
+<!--       th:href="@{/user/index(page=${status.index},search=${search},size=${size})}"-->
+<!--       th:class="${currentpage==status.index?'btn btn-primary':'btn'}"></a>-->
+<!--    </li>-->
+<!--</ul>-->
+
+
+                <nav aria-label="Page navigation example">
+                    <ul class="pagination">
+
+                        <!-- Previous button -->
+                        <li class="page-item" th:classappend="${currentpage == 0} ? 'disabled'">
+                            <a class="page-link"
+                               th:href="@{/user/index(page=${currentpage - 1}, keyword=${search})}">
+                                Previous
+                            </a>
+                        </li>
+
+                        <!-- Page numbers -->
+                        <li class="page-item"
+                            th:each="i : ${#numbers.sequence(0, pagePatients - 1)}"
+                            th:classappend="${i == currentpage} ? 'active'">
+                            <a class="page-link"
+                               th:text="${i + 1}"
+                               th:href="@{/user/index(page=${i}, keyword=${search})}">
+                            </a>
+                        </li>
+
+                        <!-- Next button -->
+                        <li class="page-item" th:classappend="${currentpage + 1 == pagePatients} ? 'disabled'">
+                            <a class="page-link"
+                               th:href="@{/user/index(page=${currentpage + 1}, keyword=${search})}">
+                                Next
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</section>
+</body>
+</html>

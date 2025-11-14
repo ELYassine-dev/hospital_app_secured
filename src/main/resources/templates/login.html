@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <link rel="stylesheet" href="webjars/bootstrap/5.3.8/css/bootstrap.min.css">
+    <script src="/webjars/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="webjars/bootstrap-icons/1.10.3/font/bootstrap-icons.css">
+    <script src="webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            /*background-color: #d1e7dd; !* light green tone *!*/
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        .card {
+            width: 380px;
+            border-radius: 1rem;
+            border: none;
+        }
+
+        .card-header {
+            /*background-color: #198754; !* Bootstrap success green *!*/
+            color: black;
+            text-align: center;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .btn-success {
+            background-color: #198754;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background-color: #157347;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card shadow-lg">
+    <div class="card-header">
+        Authentication
+    </div>
+    <div class="card-body">
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" name="username" id="username" placeholder="Enter username">
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" name="password" id="password" placeholder="Enter password">
+            </div>
+            <div class="mb-3">
+                <label for="remember" class="form-label">Remember Me</label>
+                <input type="checkbox"  name="remember" id="remember" class="form-check-input">
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-2">Login</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
