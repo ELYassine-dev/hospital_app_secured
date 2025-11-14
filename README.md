@@ -49,4 +49,4 @@ The application supports multiple security configurations:
 ## How to Run
 1. Clone the repository:  
 ```bash
-git clone https://github.com/your-username/patient-management.git
+git clone https://github.com/ELYassine-dev/hospital_app_secured.git
